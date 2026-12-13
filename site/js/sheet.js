@@ -8,12 +8,32 @@
   const has = (list, v) => !list || list.split(' ').includes(v);
 
   /* ---------- state ---------- */
-  let S = { done: {}, rev: {}, open: {}, lang: 'cpp', track: 'it' };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode */ }
+  // Everything (ticks, revision list, open chapters, language, track, scroll spot) lives in localStorage,
+  // so a returning visitor picks up exactly where they left off. No account, nothing leaves the browser.
+  const fresh = () => ({ done: {}, rev: {}, open: {}, lang: 'cpp', track: 'it', y: 0, savedAt: 0 });
+  const load = () => { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return fresh(); } };
+  let S = load();
+  const returning = S.savedAt > 0;
+  let canSave = true;
+  // ask the browser not to evict this site's storage under disk pressure (Chrome/Edge/Firefox honour it)
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ignore */ }
   const q = new URLSearchParams(location.search);
   if (D.langs.some(l => l.id === q.get('lang'))) S.lang = q.get('lang');
   if (D.tracks.some(t => t.id === q.get('track'))) S.track = q.get('track');
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+  const save = () => {
+    S.savedAt = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; }
+    showSaved();
+  };
+  function showSaved() {
+    const el = document.getElementById('saveState'); if (!el) return;
+    if (!canSave) { el.textContent = "// can't save here (private window?). progress will reset when you close this tab."; el.classList.add('warn'); return; }
+    el.classList.remove('warn');
+    if (!S.savedAt) { el.textContent = '// progress saves automatically in this browser. no sign-up.'; return; }
+    const m = Math.round((Date.now() - S.savedAt) / 60000);
+    const ago = m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(S.savedAt).toLocaleDateString();
+    el.textContent = `// ✓ saved in this browser · ${ago}`;
+  }
   let view = { filter: 'all', search: '' };
 
   /* stable ids */
@@ -202,7 +222,21 @@
   const menu = $('#navMenu'), sheet = $('#navSheet');
   if (menu) menu.addEventListener('click', () => { const o = sheet.hidden; sheet.hidden = !o; menu.setAttribute('aria-expanded', o); });
 
+  // keep the scroll spot, and keep tabs in sync if the sheet is open twice
+  let yT;
+  addEventListener('scroll', () => { clearTimeout(yT); yT = setTimeout(() => { S.y = Math.round(scrollY); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }, 400); }, { passive: true });
+  addEventListener('pagehide', () => { S.y = Math.round(scrollY); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } });
+  addEventListener('storage', e => { if (e.key !== KEY) return; const y = scrollY; S = load(); renderPickers(); renderSheet(); scrollTo(0, y); showSaved(); });
+  setInterval(showSaved, 60000);
+
   if (window.LOGO_SVG) document.querySelectorAll('.logo-slot').forEach(el => { el.innerHTML = window.LOGO_SVG; el.classList.add('has-svg'); });
   renderPickers();
   renderSheet();
+  showSaved();
+  if (returning) {
+    const done = Object.keys(S.done).length;
+    const wb = document.getElementById('welcomeBack');
+    if (wb && done) { wb.innerHTML = `Welcome back. <b>${done}</b> topic${done === 1 ? '' : 's'} done so far.`; wb.hidden = false; }
+    if (S.y > 0 && !location.hash) requestAnimationFrame(() => scrollTo(0, S.y));
+  }
 })();

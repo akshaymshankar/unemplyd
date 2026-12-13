@@ -158,3 +158,11 @@
   .ring{width:96px}.ring>span{width:76px}.ring b{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){ .bar i,.chev,.ring{transition:none} }
+
+/* saved-progress feedback */
+.pc-foot.warn{color:#F5C26B}
+.welcome-back{margin:0 0 14px;font-size:14px;color:var(--ok)}
+.welcome-back b{font-weight:600}
+#langPick{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){ #langPick{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:767px){ #langPick{grid-template-columns:1fr} }

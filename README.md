@@ -48,12 +48,15 @@ it is copied into `site/`. `deploy/`, `dist/` and the Next.js `app/` are not ser
 
 ## flightplan. (the A→Z placement sheet)
 `sheet.html` is a standalone page, a Striver-style checklist for placements:
-**01 Aptitude & Logic → 02 Programming language (C / C++ / Python) → 03 Core CS (CN, OS, DBMS, system design)
+**01 Aptitude & Logic → 02 Programming language (C / C++ / Python / Java) → 03 Core CS (CN, OS, DBMS, system design)
 → 04 Domain track (Embedded / IT / Cloud) → 05 AI, agents and shipping.**
 
 - The language picker swaps the study links in leg 02 and hides rows that don't apply (pointers for Python, OOP for C).
 - The track picker tunes the whole sheet: rows tagged `d: 'emb'` etc. only show for that track
   (Embedded adds an Embedded C chapter with const/volatile/bit manipulation, RTOS/interrupt rows in OS, and protocols).
-- Progress, the revision list and open chapters are stored in `localStorage` under `unemplyd.flightplan.v1`.
+- Progress, the revision list, open chapters, language, track and scroll position are saved to `localStorage`
+  (`unemplyd.flightplan.v1`) on every change, so returning visitors pick up where they left off. The page shows when it
+  last saved, warns in private windows where saving is blocked, syncs between open tabs, and asks the browser for
+  persistent storage so it isn't evicted.
 - `?lang=c&track=emb` in the URL preselects a language and track (handy for sharing).
 - Links were checked on 13 Dec 2026; GeeksforGeeks moves articles now and then, so re-check dead links occasionally.
