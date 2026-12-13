@@ -567,3 +567,7 @@ body{font-weight:300;letter-spacing:-.01em;font-feature-settings:normal}
   .film-hud{gap:12px;font-size:10px} .film-hud > span:nth-child(3){display:none} .film-progress{display:none}
   .film-kicker{bottom:calc(var(--barH) + 58px)}
 }
+
+/* flightplan. teaser (06 learn) — full sheet lives in sheet.html + css/sheet.css */
+.fp-teaser{margin:0 0 24px;max-width:62ch;color:#A7ACB5;font-weight:300}
+.block-head h3 .red{color:var(--red);-webkit-text-fill-color:var(--red)}
