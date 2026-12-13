@@ -15,6 +15,9 @@ Static site. No build step needed to run: open `index.html` through any local se
 - `vendor/` — three.js 0.149.0 (MIT), GSAP 3.15 + ScrollTrigger, GLTFLoader r149 (loaded only when a model is set)
 - `fonts/` — Inter Display, Geist, JetBrains Mono (SIL OFL)
 - `brand/` — logo + app icon (SVG/PNG, light/dark)
+- `sheet.html` — **flightplan.**, the A→Z placement sheet (own page, linked from the nav and the Learn section)
+- `js/sheet-data.js` — **edit the sheet syllabus here**: legs, topics, items, study links, track/language tuning
+- `js/sheet.js` + `css/sheet.css` — sheet rendering, filters and progress tracking (saved in localStorage)
 - `build.py` + `dist/index.html` — single-file build with everything inlined
 
 ## Before launch
@@ -38,3 +41,15 @@ lift-off, gear up, climb). A short bridge then climbs into the cloud deck and fa
 - `js/film/assets.js` — drop-in slots for real assets (e.g. a Blender aircraft as GLB).
 
 Skipped automatically with `prefers-reduced-motion`, without WebGL, or with `?nofilm` in the URL.
+
+## flightplan. (the A→Z placement sheet)
+`sheet.html` is a standalone page, a Striver-style checklist for placements:
+**01 Aptitude & Logic → 02 Programming language (C / C++ / Python) → 03 Core CS (CN, OS, DBMS, system design)
+→ 04 Domain track (Embedded / IT / Cloud) → 05 AI, agents and shipping.**
+
+- The language picker swaps the study links in leg 02 and hides rows that don't apply (pointers for Python, OOP for C).
+- The track picker tunes the whole sheet: rows tagged `d: 'emb'` etc. only show for that track
+  (Embedded adds an Embedded C chapter with const/volatile/bit manipulation, RTOS/interrupt rows in OS, and protocols).
+- Progress, the revision list and open chapters are stored in `localStorage` under `unemplyd.flightplan.v1`.
+- `?lang=c&track=emb` in the URL preselects a language and track (handy for sharing).
+- Links were checked on 13 Dec 2026; GeeksforGeeks moves articles now and then, so re-check dead links occasionally.
