@@ -43,8 +43,10 @@ lift-off, gear up, climb). A short bridge then climbs into the cloud deck and fa
 Skipped automatically with `prefers-reduced-motion`, without WebGL, or with `?nofilm` in the URL.
 
 ## Deploy
-Vercel serves the **`deploy/`** folder (not the repo root). A change only goes live once it is copied into `deploy/`.
-As of Dec 2026 `deploy/` is an older build: it has flightplan. but not the intro film.
+The Vercel project linked to this GitHub repo builds the **Next.js app** (`package.json`, `app/`). Only files in `public/` are
+served as static files there, so the flightplan. sheet is also copied to `public/` (`public/sheet.html` + its css/js/fonts).
+`unemplyd.vercel.app` currently shows the static `deploy/` build and does not update from this repo's merges; check which
+Vercel project owns that domain.
 
 ## flightplan. (the A→Z placement sheet)
 `sheet.html` is a standalone page, a Striver-style checklist for placements:
