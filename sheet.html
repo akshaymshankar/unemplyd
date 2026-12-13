@@ -37,9 +37,7 @@
       <p class="welcome-back" id="welcomeBack" hidden></p>
       <h1 class="fp-h">flightplan<span class="red">.</span></h1>
       <p class="fp-sub">The A→Z placement sheet. Aptitude to AI agents, in the order interviews ask for it. Pick a language, pick where you want to land, then tick your way to the offer.</p>
-      <ol class="fp-legs mono" aria-label="The route">
-        <li><b>01</b> Aptitude</li><li><b>02</b> Language</li><li><b>03</b> Core CS</li><li><b>04</b> Domain</li><li><b>05</b> AI</li>
-      </ol>
+      <div class="flightpath" id="flightPath" role="navigation" aria-label="The five legs of the route"></div>
     </div>
 
     <aside class="pass-card" aria-label="Your progress">
@@ -109,6 +107,7 @@
 
 <script src="js/logo.js"></script>
 <script src="js/sheet-data.js"></script>
+<script src="js/sheet-fx.js"></script>
 <script src="js/sheet.js"></script>
 </body>
 </html>
