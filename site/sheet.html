@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" class="ready sheet-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>flightplan. — the A→Z placement sheet · unemplyd.</title>
+<meta name="description" content="flightplan. by unemplyd.: a free A→Z placement prep sheet. Aptitude, C / C++ / Python, computer networks, OS, DBMS, system design, Embedded / IT / Cloud tracks and AI agents, with study links and progress tracking.">
+<meta name="theme-color" content="#06070A">
+<link rel="icon" type="image/svg+xml" href="brand/unemplyd-icon-dark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-logo logo-slot" href="index.html" aria-label="unemplyd. home">unemplyd<span class="dot">.</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="index.html">~/home</a><a href="index.html#learn">~/learn</a><a href="sheet.html" aria-current="page" class="here">~/flightplan</a><a href="#leg-apt">~/legs</a>
+  </nav>
+  <a class="btn btn-red nav-cta" href="#setup">Start the sheet <span aria-hidden="true">→</span></a>
+  <button class="nav-menu" id="navMenu" type="button" aria-expanded="false" aria-controls="navSheet">ls</button>
+  <nav class="nav-sheet" id="navSheet" aria-label="Sections" hidden>
+    <a href="index.html">~/home</a><a href="index.html#learn">~/learn</a><a href="#setup">~/setup</a><a href="#leg-apt">~/legs</a>
+  </nav>
+</header>
+
+<main id="main" class="fp">
+
+  <!-- ================= HERO ================= -->
+  <section class="fp-hero">
+    <div class="fp-hero-a">
+      <p class="eyebrow"><span class="pr" aria-hidden="true">&gt;</span> cat flightplan.yml</p>
+      <h1 class="fp-h">flightplan<span class="red">.</span></h1>
+      <p class="fp-sub">The A→Z placement sheet. Aptitude to AI agents, in the order interviews ask for it. Pick a language, pick where you want to land, then tick your way to the offer.</p>
+      <ol class="fp-legs mono" aria-label="The route">
+        <li><b>01</b> Aptitude</li><li><b>02</b> Language</li><li><b>03</b> Core CS</li><li><b>04</b> Domain</li><li><b>05</b> AI</li>
+      </ol>
+    </div>
+
+    <aside class="pass-card" aria-label="Your progress">
+      <div class="pc-top"><span class="logo-slot small">unemplyd<span class="dot">.</span></span><span class="mono pc-k">BOARDING PASS</span></div>
+      <div class="pc-mid">
+        <div class="ring" id="ring" role="img" aria-label="Overall progress"><span><b id="pctN">0</b><small>%</small></span></div>
+        <dl class="pc-dl">
+          <div><dt>DONE</dt><dd><span id="doneN">0</span>/<span id="allN">0</span></dd></div>
+          <div><dt>MUST-DO</dt><dd id="mustN">0/0</dd></div>
+          <div><dt>AIRCRAFT</dt><dd id="passLang">C++</dd></div>
+          <div><dt>DESTINATION</dt><dd id="passTrack">IT</dd></div>
+          <div><dt>REVISION</dt><dd id="revN">0</dd></div>
+          <div><dt>STATUS</dt><dd id="passStatus" class="red">CHECK-IN</dd></div>
+        </dl>
+      </div>
+      <p class="pc-foot mono">// progress saves in this browser. no sign-up.</p>
+    </aside>
+  </section>
+
+  <!-- ================= SETUP ================= -->
+  <section class="fp-setup" id="setup">
+    <fieldset class="pickset">
+      <legend><span class="mono red">02</span> Choose your aircraft <span class="dim">· programming language</span></legend>
+      <div class="picks" id="langPick"></div>
+    </fieldset>
+    <fieldset class="pickset">
+      <legend><span class="mono red">04</span> Choose your destination <span class="dim">· domain track</span></legend>
+      <div class="picks" id="trackPick"></div>
+    </fieldset>
+    <p class="setup-note mono">// your track tunes the whole sheet: Embedded adds Embedded C, RTOS and protocols; IT adds DSA, web and SQL depth; Cloud adds Linux, subnetting, AWS and DevOps.</p>
+  </section>
+
+  <!-- ================= SHEET ================= -->
+  <div class="fp-body">
+    <aside class="fp-side">
+      <p class="hud">ROUTE</p>
+      <ol class="route-list" id="route"></ol>
+    </aside>
+
+    <div class="fp-main">
+      <div class="toolbar" role="toolbar" aria-label="Filter the sheet">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+          <button type="button" data-filter="must" aria-pressed="false">Must-do</button>
+          <button type="button" data-filter="rev" aria-pressed="false">Revision</button>
+        </div>
+        <label class="search"><span class="mono red" aria-hidden="true">/</span><input id="search" type="search" placeholder="grep topics… e.g. deadlock" aria-label="Search topics"></label>
+        <div class="tb-r">
+          <button type="button" class="tb-btn" id="expandAll">Expand all</button>
+          <button type="button" class="tb-btn" id="collapseAll">Collapse all</button>
+          <button type="button" class="tb-btn danger" id="resetAll">Reset progress</button>
+        </div>
+      </div>
+      <p class="empty mono" id="empty" hidden>// nothing matches. try another filter or search.</p>
+      <div id="legs"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <span class="logo-slot small">unemplyd<span class="dot">.</span></span>
+  <span class="mono">© 2026 unemplyd. · flightplan.</span>
+  <span class="mono dim">// study links open the original sources: GeeksforGeeks, IndiaBix, W3Schools, LeetCode and official docs.</span>
+</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/sheet-data.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>
