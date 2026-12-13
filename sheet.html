@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>flightplan. — the A→Z placement sheet · unemplyd.</title>
-<meta name="description" content="flightplan. by unemplyd.: a free A→Z placement prep sheet. Aptitude, C / C++ / Python, computer networks, OS, DBMS, system design, Embedded / IT / Cloud tracks and AI agents, with study links and progress tracking.">
+<meta name="description" content="flightplan. by unemplyd.: a free A→Z placement prep sheet. Aptitude, C / C++ / Python / Java, computer networks, OS, DBMS, system design, Embedded / IT / Cloud tracks and AI agents, with study links and progress tracking.">
 <meta name="theme-color" content="#06070A">
 <link rel="icon" type="image/svg+xml" href="brand/unemplyd-icon-dark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +34,7 @@
   <section class="fp-hero">
     <div class="fp-hero-a">
       <p class="eyebrow"><span class="pr" aria-hidden="true">&gt;</span> cat flightplan.yml</p>
+      <p class="welcome-back" id="welcomeBack" hidden></p>
       <h1 class="fp-h">flightplan<span class="red">.</span></h1>
       <p class="fp-sub">The A→Z placement sheet. Aptitude to AI agents, in the order interviews ask for it. Pick a language, pick where you want to land, then tick your way to the offer.</p>
       <ol class="fp-legs mono" aria-label="The route">
@@ -54,7 +55,7 @@
           <div><dt>STATUS</dt><dd id="passStatus" class="red">CHECK-IN</dd></div>
         </dl>
       </div>
-      <p class="pc-foot mono">// progress saves in this browser. no sign-up.</p>
+      <p class="pc-foot mono" id="saveState" aria-live="polite">// progress saves automatically in this browser. no sign-up.</p>
     </aside>
   </section>
 

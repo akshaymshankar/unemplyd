@@ -6,7 +6,7 @@
      topics[] → a collapsible chapter inside a leg
      items[]  → one checkbox row
        t     title (phrase interview questions as questions)
-       u     study link; in the language leg it can be {c, cpp, py} for a per-language link
+       u     study link; in the language leg it can be {c, cpp, py, java} for a per-language link
        p     optional practice link
        star  1 = must-do before interviews
        d     only show for these tracks: 'emb' | 'it' | 'cloud' (space separated)
@@ -18,7 +18,7 @@
   const IB = s => 'https://www.indiabix.com/' + s + '/';
   const W = s => 'https://www.w3schools.com/' + s;
   const LC = s => 'https://leetcode.com/problems/' + s + '/';
-  const L = (c, cpp, py) => ({ c: W('c/' + c + '.php'), cpp: W('cpp/' + cpp + '.asp'), py: W('python/' + py + '.asp') });
+  const L = (c, cpp, py, java) => ({ c: W('c/' + c + '.php'), cpp: W('cpp/' + cpp + '.asp'), py: W('python/' + py + '.asp'), java: W('java/' + java + '.asp') });
 
   window.FLIGHTPLAN = {
     name: 'flightplan.',
@@ -27,7 +27,8 @@
     langs: [
       { id: 'c', label: 'C', note: 'Closest to the hardware. The default for embedded.' },
       { id: 'cpp', label: 'C++', note: 'C plus OOP and the STL. The favourite for DSA rounds.' },
-      { id: 'py', label: 'Python', note: 'Fastest to write. Great for IT, cloud and AI work.' }
+      { id: 'py', label: 'Python', note: 'Fastest to write. Great for IT, cloud and AI work.' },
+      { id: 'java', label: 'Java', note: 'The service-company classic: OOP, collections, Spring backends.' }
     ],
 
     tracks: [
@@ -99,21 +100,22 @@
         line: 'Pick one language and go deep. Links below follow the language you choose.',
         topics: [
           { id: 'basics', name: 'Basics', items: [
-            { t: 'Variables and data types', u: L('c_variables', 'cpp_variables', 'python_variables'), star: 1 },
-            { t: 'Operators', u: L('c_operators', 'cpp_operators', 'python_operators') },
-            { t: 'Input and output', u: L('c_user_input', 'cpp_user_input', 'python_user_input') },
-            { t: 'If / else and switch', u: L('c_conditions', 'cpp_conditions', 'python_conditions'), star: 1 },
-            { t: 'While loops', u: L('c_while_loop', 'cpp_while_loop', 'python_while_loops') },
-            { t: 'For loops', u: L('c_for_loop', 'cpp_for_loop', 'python_for_loops'), star: 1 },
-            { t: 'Functions', u: L('c_functions', 'cpp_functions', 'python_functions'), star: 1 },
-            { t: 'Recursion', u: L('c_functions_recursion', 'cpp_functions_recursion', 'python_recursion'), star: 1 },
+            { t: 'Variables and data types', u: L('c_variables', 'cpp_variables', 'python_variables', 'java_variables'), star: 1 },
+            { t: 'Operators', u: L('c_operators', 'cpp_operators', 'python_operators', 'java_operators') },
+            { t: 'Input and output', u: L('c_user_input', 'cpp_user_input', 'python_user_input', 'java_user_input') },
+            { t: 'If / else and switch', u: L('c_conditions', 'cpp_conditions', 'python_conditions', 'java_conditions'), star: 1 },
+            { t: 'While loops', u: L('c_while_loop', 'cpp_while_loop', 'python_while_loops', 'java_while_loop') },
+            { t: 'For loops', u: L('c_for_loop', 'cpp_for_loop', 'python_for_loops', 'java_for_loop'), star: 1 },
+            { t: 'Functions', u: L('c_functions', 'cpp_functions', 'python_functions', 'java_methods'), star: 1 },
+            { t: 'Recursion', u: L('c_functions_recursion', 'cpp_functions_recursion', 'python_recursion', 'java_recursion'), star: 1 },
             { t: 'Pattern printing (loops practice)', u: G('pattern-programs-in-c'), only: 'c cpp' },
-            { t: 'Pattern printing (loops practice)', u: G('programs-printing-pyramid-patterns-python'), only: 'py' }
+            { t: 'Pattern printing (loops practice)', u: G('programs-printing-pyramid-patterns-python'), only: 'py' },
+            { t: 'Pattern printing (loops practice)', u: G('java-pattern-programs'), only: 'java' }
           ]},
           { id: 'arrays', name: 'Arrays and strings', items: [
-            { t: 'Arrays', u: L('c_arrays', 'cpp_arrays', 'python_lists'), star: 1 },
-            { t: 'Multi-dimensional arrays (matrices)', u: L('c_arrays_multi', 'cpp_arrays_multi', 'python_lists') },
-            { t: 'Strings', u: L('c_strings', 'cpp_strings', 'python_strings'), star: 1 },
+            { t: 'Arrays', u: L('c_arrays', 'cpp_arrays', 'python_lists', 'java_arrays'), star: 1 },
+            { t: 'Multi-dimensional arrays (matrices)', u: L('c_arrays_multi', 'cpp_arrays_multi', 'python_lists', 'java_arrays_multi') },
+            { t: 'Strings', u: L('c_strings', 'cpp_strings', 'python_strings', 'java_strings'), star: 1 },
             { t: 'Reverse an array', u: G('write-a-program-to-reverse-an-array-or-string'), p: LC('reverse-string') },
             { t: 'Find the largest and second largest element', u: G('find-second-largest-element-array'), star: 1 },
             { t: 'Check if a string is a palindrome', u: G('c-program-check-given-string-palindrome'), p: LC('valid-palindrome') },
@@ -133,18 +135,24 @@
             { t: 'Mutable vs immutable objects', u: G('mutable-vs-immutable-objects-in-python'), only: 'py', star: 1 },
             { t: 'How Python manages memory (references, GC)', u: G('memory-management-in-python'), only: 'py' },
             { t: 'Shallow vs deep copy', u: G('copy-python-deep-copy-shallow-copy'), only: 'py' },
-            { t: 'File handling', u: L('c_files', 'cpp_files', 'python_file_handling') }
+            { t: 'JDK vs JRE vs JVM', u: G('differences-jdk-jre-jvm'), only: 'java', star: 1 },
+            { t: 'How Java manages memory: heap, stack and garbage collection', u: G('garbage-collection-java'), only: 'java', star: 1 },
+            { t: 'Why are Strings immutable? String vs StringBuilder', u: G('string-vs-stringbuilder-vs-stringbuffer-in-java'), only: 'java', star: 1 },
+            { t: '== vs equals()', u: G('difference-equals-method-java'), only: 'java' },
+            { t: 'File handling', u: L('c_files', 'cpp_files', 'python_file_handling', 'java_files') }
           ]},
           { id: 'oop', name: 'OOP', items: [
-            { t: 'Classes and objects', u: L('c_structs', 'cpp_classes', 'python_classes'), only: 'cpp py', star: 1 },
-            { t: 'Constructors and destructors', u: L('c_structs', 'cpp_constructors', 'python_classes'), only: 'cpp py' },
-            { t: 'Encapsulation', u: L('c_structs', 'cpp_encapsulation', 'python_classes'), only: 'cpp py' },
-            { t: 'Inheritance', u: L('c_structs', 'cpp_inheritance', 'python_inheritance'), only: 'cpp py', star: 1 },
-            { t: 'Polymorphism (overloading vs overriding)', u: L('c_structs', 'cpp_polymorphism', 'python_polymorphism'), only: 'cpp py', star: 1 },
+            { t: 'Classes and objects', u: L('c_structs', 'cpp_classes', 'python_classes', 'java_classes'), only: 'cpp py java', star: 1 },
+            { t: 'Constructors and destructors', u: L('c_structs', 'cpp_constructors', 'python_classes', 'java_constructors'), only: 'cpp py java' },
+            { t: 'Encapsulation', u: L('c_structs', 'cpp_encapsulation', 'python_classes', 'java_encapsulation'), only: 'cpp py java' },
+            { t: 'Inheritance', u: L('c_structs', 'cpp_inheritance', 'python_inheritance', 'java_inheritance'), only: 'cpp py java', star: 1 },
+            { t: 'Polymorphism (overloading vs overriding)', u: L('c_structs', 'cpp_polymorphism', 'python_polymorphism', 'java_polymorphism'), only: 'cpp py java', star: 1 },
             { t: 'Abstraction, abstract classes and interfaces', u: G('abstraction-in-cpp'), only: 'cpp' },
             { t: 'Abstract base classes', u: G('abstract-base-class-abc-in-python'), only: 'py' },
             { t: 'Virtual functions and the vtable', u: G('virtual-function-cpp'), only: 'cpp', star: 1 },
             { t: 'Four pillars of OOP (interview recap)', u: G('introduction-of-object-oriented-programming'), star: 1 },
+            { t: 'Abstract classes vs interfaces', u: G('difference-between-abstract-class-and-interface-in-java'), only: 'java', star: 1 },
+            { t: 'final, finally and finalize', u: G('g-fact-24-finalfinally-and-finalize-in-java'), only: 'java' },
             { t: 'Can you do OOP-style design in C? (structs + function pointers)', u: G('function-pointer-in-c'), only: 'c' }
           ]},
           { id: 'lib', name: 'Built-ins and standard library', items: [
@@ -156,6 +164,11 @@
             { t: 'Exceptions (try / except)', u: W('python/python_try_except.asp'), only: 'py' },
             { t: 'Generators and iterators', u: W('python/python_iterators.asp'), only: 'py' },
             { t: 'Decorators', u: G('decorators-in-python'), only: 'py' },
+            { t: 'Collections framework: ArrayList, HashMap, HashSet', u: G('collections-in-java-2'), only: 'java', star: 1 },
+            { t: 'How does HashMap work internally?', u: G('internal-working-of-hashmap-java'), only: 'java', star: 1 },
+            { t: 'Exceptions: checked vs unchecked, try / catch', u: G('checked-vs-unchecked-exceptions-in-java'), only: 'java' },
+            { t: 'Lambdas and the Streams API', u: G('stream-in-java'), only: 'java' },
+            { t: 'Multithreading: Thread, Runnable, synchronized', u: G('multithreading-in-java'), only: 'java' },
             { t: 'Standard library: string.h, stdlib.h, math.h', u: G('c-library-functions'), only: 'c' }
           ]},
           { id: 'dsa', name: 'DSA essentials', items: [
