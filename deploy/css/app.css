@@ -506,3 +506,7 @@ p,li{text-wrap:pretty}
   .tour-card .tc-topics li{font-size:11px;padding:5px 8px}
 }
 @media (max-width:1280px) and (min-width:768px){ .trace-win .tour-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .trace-win .tour-nav button{white-space:nowrap} }
+
+/* flightplan. teaser (06 learn) — full sheet lives in sheet.html + css/sheet.css */
+.fp-teaser{margin:0 0 24px;max-width:62ch;color:#A7ACB5;font-weight:300}
+.block-head h3 .red{color:var(--red);-webkit-text-fill-color:var(--red)}
