@@ -89,6 +89,7 @@
       `<li><a href="#leg-${leg.id}" data-leg="${leg.id}"><span class="rt-n mono">${leg.n}</span><span class="rt-name">${esc(leg.name)}</span><span class="rt-pct mono"></span></a></li>`).join('');
     applyView();
     updateProgress();
+    document.dispatchEvent(new CustomEvent('fp:render'));
   }
 
   function row(it) {
@@ -106,6 +107,7 @@
   /* ---------- progress ---------- */
   function updateProgress() {
     let all = 0, done = 0, must = 0, mustDone = 0;
+    const legStats = [];
     D.legs.forEach(leg => {
       let la = 0, ld = 0;
       leg.topics.forEach(tp => {
@@ -118,20 +120,31 @@
         if (el) { $('.tp-n', el).textContent = `${d}/${items.length}`; $('.bar i', el).style.width = pct(d, items.length) + '%'; el.classList.toggle('complete', items.length > 0 && d === items.length); }
       });
       all += la; done += ld;
+      legStats.push({ id: leg.id, n: leg.n, name: leg.name, done: ld, all: la });
       const sec = $(`#leg-${leg.id}`);
       if (sec) { $('.leg-n', sec).textContent = `${ld}/${la} · ${pct(ld, la)}%`; $('.leg-prog .bar i', sec).style.width = pct(ld, la) + '%'; }
       const rt = $(`#route a[data-leg="${leg.id}"]`);
       if (rt) { $('.rt-pct', rt).textContent = pct(ld, la) + '%'; rt.classList.toggle('complete', la > 0 && ld === la); rt.style.setProperty('--p', pct(ld, la) + '%'); }
     });
     const p = pct(done, all);
-    $('#pctN').textContent = p;
-    $('#ring').style.setProperty('--p', p);
+    tweenNum($('#pctN'), p);
+    $('#ring').style.setProperty('--rp', p);
     $('#doneN').textContent = done; $('#allN').textContent = all;
     $('#mustN').textContent = `${mustDone}/${must}`;
     $('#revN').textContent = Object.keys(S.rev).length;
     $('#passLang').textContent = D.langs.find(l => l.id === S.lang).label;
     $('#passTrack').textContent = trackOf(S.track).label;
     $('#passStatus').textContent = p === 100 ? 'CLEARED' : p >= 60 ? 'FINAL CALL' : p > 0 ? 'BOARDING' : 'CHECK-IN';
+    document.dispatchEvent(new CustomEvent('fp:progress', { detail: { pct: p, legs: legStats } }));
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tweenNum(el, to) {
+    const from = +el.textContent || 0;
+    if (reduce || from === to) { el.textContent = to; return; }
+    const t0 = performance.now(), d = 700;
+    cancelAnimationFrame(el._raf);
+    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) el._raf = requestAnimationFrame(step); };
+    el._raf = requestAnimationFrame(step);
   }
   const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
 
@@ -170,7 +183,14 @@
     const li = t.closest('.item');
     if (li && t.type === 'checkbox') {
       if (t.checked) S.done[li.dataset.id] = 1; else delete S.done[li.dataset.id];
-      li.classList.toggle('is-done', t.checked); save(); updateProgress();
+      li.classList.toggle('is-done', t.checked);
+      const tp = li.closest('.topic'), lg = li.closest('.leg');
+      const wasTp = tp.classList.contains('complete'), wasLeg = lg.querySelectorAll('.topic:not(.complete)').length === 0;
+      save(); updateProgress();
+      document.dispatchEvent(new CustomEvent('fp:tick', { detail: {
+        li, checked: t.checked, topic: tp, leg: lg,
+        topicCleared: !wasTp && tp.classList.contains('complete'),
+        legCleared: !wasLeg && lg.querySelectorAll('.topic:not(.complete)').length === 0 } }));
       if (view.filter === 'pending') setTimeout(applyView, 350);
     }
   });
